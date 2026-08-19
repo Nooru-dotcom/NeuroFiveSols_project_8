@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ember & Oak — Roast Log Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">◐</span>
+      <div class="brand-text">
+        <h1>Ember &amp; Oak</h1>
+        <p class="brand-sub">Roast Log — Sales Dashboard</p>
+      </div>
+    </div>
+    <div class="asof" id="asOf">Loading data…</div>
+  </header>
+
+  <section class="filterbar" aria-label="Dashboard filters">
+    <div class="filter-group" id="presetGroup" role="group" aria-label="Date range presets">
+      <button class="preset" data-range="7">7D</button>
+      <button class="preset" data-range="30">30D</button>
+      <button class="preset" data-range="90">90D</button>
+      <button class="preset" data-range="ytd">YTD</button>
+      <button class="preset active" data-range="all">All time</button>
+    </div>
+
+    <div class="filter-group dates">
+      <label class="field">
+        <span>From</span>
+        <input type="date" id="startDate" />
+      </label>
+      <label class="field">
+        <span>To</span>
+        <input type="date" id="endDate" />
+      </label>
+    </div>
+
+    <div class="filter-group">
+      <label class="field">
+        <span>Category</span>
+        <select id="categorySelect">
+          <option value="all">All categories</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Key metrics">
+    <article class="stat-card" data-lot="01">
+      <p class="stat-label">Revenue</p>
+      <p class="stat-value" id="statRevenue">—</p>
+      <p class="stat-delta" id="statRevenueDelta">vs. previous period</p>
+    </article>
+    <article class="stat-card" data-lot="02">
+      <p class="stat-label">Orders</p>
+      <p class="stat-value" id="statOrders">—</p>
+      <p class="stat-delta muted" id="statOrdersSub">line items in range</p>
+    </article>
+    <article class="stat-card" data-lot="03">
+      <p class="stat-label">Avg. order value</p>
+      <p class="stat-value" id="statAOV">—</p>
+      <p class="stat-delta muted">per line item</p>
+    </article>
+    <article class="stat-card" data-lot="04">
+      <p class="stat-label">Units sold</p>
+      <p class="stat-value" id="statUnits">—</p>
+      <p class="stat-delta muted">bags, boxes &amp; bottles</p>
+    </article>
+  </section>
+
+  <section class="charts">
+    <article class="chart-card chart-wide">
+      <div class="chart-head">
+        <h2>Revenue over time</h2>
+        <p class="chart-sub" id="revenueChartSub">Daily revenue, current filters</p>
+      </div>
+      <div class="chart-canvas-wrap">
+        <canvas id="revenueChart" role="img" aria-label="Line chart of daily revenue"></canvas>
+      </div>
+    </article>
+
+    <article class="chart-card">
+      <div class="chart-head">
+        <h2>Revenue by category</h2>
+        <p class="chart-sub">Share of revenue, current date range</p>
+      </div>
+      <div class="chart-canvas-wrap donut-wrap">
+        <canvas id="categoryChart" role="img" aria-label="Donut chart of revenue by category"></canvas>
+      </div>
+      <ul class="legend" id="categoryLegend"></ul>
+    </article>
+
+    <article class="chart-card chart-wide">
+      <div class="chart-head">
+        <h2>Top products</h2>
+        <p class="chart-sub" id="topProductsSub">By revenue, current filters</p>
+      </div>
+      <div class="chart-canvas-wrap tall">
+        <canvas id="productsChart" role="img" aria-label="Bar chart of top products by revenue"></canvas>
+      </div>
+    </article>
+  </section>
+
+  <p class="empty-state" id="emptyState" hidden>No orders match this filter combination. Try a wider date range or a different category.</p>
+
+  <footer class="foot">
+    <span>Data refreshes from <code>/api/*</code> on every filter change · Server-side aggregation</span>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
